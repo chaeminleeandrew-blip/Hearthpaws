@@ -1835,7 +1835,9 @@ section[id],main [id]{scroll-margin-top:calc(var(--head) - 6px)}
       ch.setAttribute("aria-pressed", ch.getAttribute("data-chip") === filter ? "true" : "false");
     });
     viewAllBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
-    viewAllBtn.textContent = expanded && filter === "all" ? "Show best sellers" : "View all products";
+    viewAllBtn.textContent = filter !== "all"
+      ? "Back to all products"
+      : (expanded ? "Show best sellers" : "View all products");
     if (filter === "all") {
       shopTitle.textContent = "Our Best Sellers";
       shopSub.textContent = "The eight we would hand to a friend first — and the whole range one tap away.";
